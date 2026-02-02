@@ -12,12 +12,15 @@ type Config struct {
 	AppEnv  string
 	AppPort string
 
-	DBHost     string
-	DBPort     string
-	DBUser     string
-	DBPassword string
-	DBName     string
-	DBSSLMode  string
+	DBHost        string
+	DBPort        string
+	DBUser        string
+	DBPassword    string
+	DBName        string
+	DBSSLMode     string
+	JWTSecret     string
+	JWTAccessExp  string
+	JWTRefreshExp string
 }
 
 var Cfg *Config
@@ -39,5 +42,10 @@ func Load() {
 		DBPassword: os.Getenv("DB_PASSWORD"),
 		DBName:     os.Getenv("DB_NAME"),
 		DBSSLMode:  os.Getenv("DB_SSLMODE"),
+
+		JWTSecret:     os.Getenv("JWT_SECRET"),
+		JWTAccessExp:  os.Getenv("JWT_ACCESS_EXP"),
+		JWTRefreshExp: os.Getenv("JWT_REFRESH_EXP"),
 	}
 }
+
