@@ -6,6 +6,7 @@ import (
 	"github.com/priyanshu334/go-chat/internal/db"
 	"github.com/priyanshu334/go-chat/internal/logger"
 	"github.com/priyanshu334/go-chat/internal/modules/auth"
+	"github.com/priyanshu334/go-chat/internal/modules/chat"
 	"github.com/priyanshu334/go-chat/internal/pkg/middleware"
 	"go.uber.org/zap"
 )
@@ -19,6 +20,7 @@ func main() {
 
 	db.Connect()
 	auth.RegisterRoutes(app, db.DB)
+	chat.RegisterRoutes(app, db.DB)
 	app.Get("/health", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
 			"status": "ok",
